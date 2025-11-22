@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome | TalentHub{% endblock %}
+
+{% block content %}
+<div class="homepage">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Find Work. Hire Talent. Build Your Future.</h1>
+            <p>Your all-in-one space for connecting employers and job seekers.</p>
+
+            <div class="hero-buttons">
+                {% if not current_user.is_authenticated %}
+                    <a href="{{ url_for('general_bp.register') }}" class="btn main-btn">Join Now</a>
+                    <a href="{{ url_for('general_bp.login') }}" class="btn secondary-btn">Sign In</a>
+                {% else %}
+                    <a href="{{ url_for('talent_bp.dashboard') }}" class="btn main-btn">Go to Dashboard</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="hero-img">
+        </div>
+    </section>
+
+
+    <!-- Featured Jobs -->
+    <section class="featured">
+        <h2>Latest Job Posts</h2>
+        <div class="job-list">
+            {% for job in latest_jobs %}
+                <div class="job-card">
+                    <h3>{{ job.title }}</h3>
+                    <p>{{ job.description[:120] }}...</p>
+                    <p class="company">
+                        <strong>Employer:</strong> {{ job.employer.name }}
+                    </p>
+
+                    <a href="{{ url_for('employer_bp.view_job', job_id=job.id) }}" class="btn small-btn">
+                        View Details
+                    </a>
+                </div>
+            {% else %}
+                <p>No jobs posted yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+
+    <!-- Why Choose Us -->
+    <section class="info-section">
+        <h2>Why Choose Our Platform?</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Easy to Use</h3>
+                <p>Built for simplicity — find work or post jobs without the confusion.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Secure & Private</h3>
+                <p>Your data stays safe. We guard your privacy like a dragon hoarding gold.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Built for Creators</h3>
+                <p>Whether you’re an artist, developer, or anything in between — opportunities await.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer CTA -->
+    <section class="cta">
+        <h2>Ready to get started?</h2>
+        <p>Join a growing community and open the door to new possibilities.</p>
+
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('general_bp.register') }}" class="btn main-btn">Create an Account</a>
+        {% else %}
+            <a href="{{ url_for('talent_bp.dashboard') }}" class="btn main-btn">Go to Dashboard</a>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}
+

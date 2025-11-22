@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Employer Dashboard{% endblock %}
+
+{% block content %}
+<h1>Welcome, {{ employer.name }}!</h1>
+
+<!-- Profile Page Preview -->
+<h2>Your Full Profile</h2>
+
+<div class="profile-preview">
+    <p><strong>Name:</strong> {{ employer.name }}</p>
+    <p><strong>Company:</strong> {{ employer.employer_profile.company_name or 'N/A' }}</p>
+    <p><strong>Location:</strong> {{ employer.employer_profile.location or 'N/A' }}</p>
+    <p><strong>Website:</strong>
+        {% if employer.employer_profile.website %}
+            <a href="{{ employer.employer_profile.website }}">{{ employer.employer_profile.website }}</a>
+        {% else %}
+            N/A
+        {% endif %}
+    </p>
+
+    <a href="{{ url_for('employer_bp.profile') }}">Go to Profile Page →</a>
+</div>
+
+
+<!-- Quick Actions -->
+<p>
+    <a href="{{ url_for('employer_bp.add_job') }}">+ Add New Job</a> |
+    <a href="{{ url_for('employer_bp.jobs') }}">View All Jobs</a>
+</p>
+
+<!-- Recent Jobs -->
+<h2>Recent Job Posts</h2>
+
+{% if recent_jobs %}
+    <ul class="job-list">
+        {% for job in recent_jobs %}
+            <li class="job-item">
+                <strong>{{ job.title }}</strong><br>
+
+                <small>
+                    Posted: {{ job.posted_at.strftime('%Y-%m-%d') }}
+                    &nbsp;•&nbsp;
+                    Status: {{ job.status }}
+                </small><br>
+
+                <small>Salary: {{ job.salary or 'Not specified' }}</small><br>
+
+                {% if job.deadline %}
+                    <small>Deadline: {{ job.deadline.strftime('%Y-%m-%d') }}</small><br>
+                {% endif %}
+
+                <a href="{{ url_for('employer_bp.view_job', job_id=job.id) }}">
+                    View Details
+                </a>
+            </li>
+            <hr>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>You haven’t posted any jobs yet.</p>
+{% endif %}
+
+{% endblock %}
+

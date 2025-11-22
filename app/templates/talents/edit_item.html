@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Edit Portfolio Item</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <label>Title</label>
+    <input type="text" name="title" value="{{ item.title }}">
+
+    <label>Description</label>
+    <textarea name="description">{{ item.description }}</textarea>
+
+    <label>Project link</label>
+    <input type="text" name="project_link" value="{{ item.project_link }}">
+
+    <label>Image</label>
+    {% if item.image_path %}
+        <img src="{{ url_for('static', filename=item.image_path) }}" style="width:150px;">
+    {% endif %}
+    <input type="file" name="image">
+
+    <button type="submit">Save Changes</button>
+</form>
+
+{% endblock %}

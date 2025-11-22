@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ job.title }}</h1>
+
+<p><strong>Description:</strong> {{ job.description }}</p>
+<p><strong>Salary:</strong> {{ job.salary or "Not specified" }}</p>
+
+{% if job.location %}
+<p><strong>Location:</strong> {{ job.location }}</p>
+{% endif %}
+
+{% if job.category %}
+<p><strong>Category:</strong> {{ job.category }}</p>
+{% endif %}
+
+<hr>
+
+<p>
+    <a href="{{ url_for('employer_bp.jobs') }}">← Back to All Jobs</a>
+</p>
+
+{% endblock %}

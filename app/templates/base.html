@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TalentHub{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="center shadow" style="justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <span class="talenthub-logo">TalentHub</span>
+        </div>
+        <nav style="display: flex; gap: 1.5rem;">
+            <a href="{{ url_for('general_bp.index') }}">Home</a>
+            <a href="{{ url_for('general_bp.login') }}">Login</a>
+            <a href="{{ url_for('general_bp.register') }}">Register</a>
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-message">
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="center" style="margin-top: 2rem; background: var(--lavender-haze); color: var(--text-main); border-radius: 0.7rem 0.7rem 0 0; box-shadow: 0 -2px 12px 0 rgba(205,231,255,0.10);">
+        <p style="padding: 1rem 0; margin: 0;">&copy; 2025 TalentHub</p>
+    </footer>
+</body>
+</html>
+

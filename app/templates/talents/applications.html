@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+<h1>{{ user.name }}'s Applications</h1>
+
+<p><a href="{{ url_for('talent_bp.dashboard') }}">← Back to Dashboard</a></p>
+
+{% if applications %}
+<table>
+    <thead>
+        <tr>
+            <th>Job</th>
+            <th>Status</th>
+            <th>Date Applied</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.job.title }}</td>
+            <td>{{ app.job.status }}</td>
+            <td>{{ app.applied_at.strftime('%Y-%m-%d') }}</td>
+            <td><a href="{{ url_for('talent_bp.view_job', job_id=app.job.id) }}">View Job</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No applications yet. <a href="{{ url_for('talent_bp.browse_jobs') }}">Browse Jobs</a></p>
+{% endif %}
+{% endblock %}

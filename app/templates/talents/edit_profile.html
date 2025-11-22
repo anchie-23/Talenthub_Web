@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<h1>Edit Profile</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    <label>Name:</label>
+    <input type="text" name="name" value="{{ user.name }}" required><br>
+
+    <label>Email:</label>
+    <input type="email" name="email" value="{{ user.email }}" required><br>
+
+    <label>Password (leave blank to keep current):</label>
+    <input type="password" name="password"><br>
+
+    <label>Bio:</label>
+    <textarea name="bio">{{ talent_profile.bio or '' }}</textarea><br>
+
+    <label>Experience:</label>
+    <input type="text" name="experience" value="{{ talent_profile.experience or '' }}"><br>
+
+    <label>Skills (comma-separated):</label>
+    <input type="text" name="skills" value="{{ talent_profile.skills or '' }}"><br>
+
+    <label>Portfolio Link:</label>
+    <input type="url" name="portfolio_link" value="{{ talent_profile.portfolio_link or '' }}"><br>
+
+    <label>Profile Photo:</label>
+    <input type="file" name="profile_image"><br>
+    {% if talent_profile.profile_photo and talent_profile.profile_photo != 'default_profile.jpg' %}
+        <img src="{{ url_for('static', filename=talent_profile.profile_photo) }}" alt="Current Profile Photo" style="width:100px; height:100px; border-radius:50%; object-fit:cover;">
+    {% endif %}
+
+    <label>Cover Photo:</label>
+    <input type="file" name="cover_image"><br>
+    {% if talent_profile.cover_photo and talent_profile.cover_photo != 'default_cover.jpg' %}
+        <img src="{{ url_for('static', filename=talent_profile.cover_photo) }}" alt="Current Cover Photo" style="width:300px; height:100px; object-fit:cover;">
+    {% endif %}
+
+    <button type="submit">Save Changes</button>
+</form>
+<p><a href="{{ url_for('talent_bp.view_profile') }}">Cancel</a></p>
+{% endblock %}
+

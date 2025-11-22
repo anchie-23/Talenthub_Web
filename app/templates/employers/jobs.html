@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Your Job Posts{% endblock %}
+
+{% block content %}
+<h1>Your Job Posts</h1>
+
+<p>
+    <a href="{{ url_for('employer_bp.add_job') }}">+ Add New Job</a> |
+    <a href="{{ url_for('employer_bp.dashboard') }}">Back to Dashboard</a>
+</p>
+
+{% if jobs %}
+    <ul>
+        {% for job in jobs %}
+            <li>
+                <strong>{{ job.title }}</strong><br>
+                Posted: {{ job.posted_at.strftime('%Y-%m-%d') }}<br>
+                Salary: {{ job.salary or 'Not specified' }}
+            </li>
+            <hr>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>You haven’t posted any jobs yet.</p>
+{% endif %}
+{% endblock %}

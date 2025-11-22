@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Talent Dashboard{% endblock %}
+
+{% block content %}
+<h1>Welcome, {{ talent.name }}!</h1>
+
+<!-- Quick Actions -->
+<h2>Quick Actions</h2>
+<p>
+    <a href="{{ url_for('talent_bp.browse_jobs') }}">Browse Jobs</a> |
+    <a href="{{ url_for('talent_bp.applications') }}">View My Applications</a> |
+    <a href="{{ url_for('talent_bp.view_profile') }}">View Profile</a> |
+    <a href="{{ url_for('talent_bp.edit_profile') }}">Edit Profile</a>
+</p>
+
+<!-- Profile Info -->
+<h2>Profile Info</h2>
+<img src="{{ url_for('static', filename=talent.profile_photo) }}" alt="Profile Photo" width="100">
+<img src="{{ url_for('static', filename=talent.cover_photo) }}" alt="Cover Photo" width="200"><br>
+<p>Email: {{ talent.email }}</p>
+
+<h2>Your Talent Profile</h2>
+{% if talent_profile %}
+    <p>Bio: {{ talent_profile.bio or 'Not added yet.' }}</p>
+    <p>Skills: {{ talent_profile.skills or 'Not added yet.' }}</p>
+    <p>Experience: {{ talent_profile.experience or 'Not added yet.' }}</p>
+    <p>Portfolio: 
+        {% if talent_profile.portfolio %}
+            <a href="{{ url_for('talent_bp.portfolio') }}">View Portfolio</a>
+        {% else %}
+            <a href="{{ url_for('talent_bp.add_portfolio_item') }}">Add Portfolio</a>
+        {% endif %}
+    </p>
+{% else %}
+    <p>You have not set up your talent profile yet.</p>
+{% endif %}
+
+<!-- Mini Preview: Applications -->
+<h2>Your Applications (Recent)</h2>
+{% if applications %}
+    <ul>
+        {% for app in applications[:2] %}
+            <li>{{ app.job.title }} - Applied on {{ app.applied_at.strftime('%Y-%m-%d') }}</li>
+        {% endfor %}
+    </ul>
+    {% if applications|length > 2 %}
+        <p><a href="{{ url_for('talent_bp.applications') }}">See all applications</a></p>
+    {% endif %}
+{% else %}
+    <p>You haven’t applied to any jobs yet. <a href="{{ url_for('talent_bp.browse_jobs') }}">Browse jobs</a></p>
+{% endif %}
+
+<!-- Mini Preview: Recent Jobs -->
+<h2>Recent Jobs</h2>
+{% if recent_jobs %}
+    <ul>
+        {% for job in recent_jobs[:3] %}
+            <li>{{ job.title }} - Posted on {{ job.posted_at.strftime('%Y-%m-%d') }}</li>
+        {% endfor %}
+    </ul>
+    {% if recent_jobs|length > 3 %}
+        <p><a href="{{ url_for('talent_bp.browse_jobs') }}">See all jobs</a></p>
+    {% endif %}
+{% else %}
+    <p>No new jobs available at the moment. <a href="{{ url_for('talent_bp.browse_jobs') }}">Browse jobs</a></p>
+{% endif %}
+
+{% endblock %}
+

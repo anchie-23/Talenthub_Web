@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Add Portfolio Item</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <label>Title</label>
+    <input type="text" name="title">
+
+    <label>Description</label>
+    <textarea name="description"></textarea>
+
+    <label>Project link</label>
+    <input type="text" name="project_link">
+
+    <label>Image</label>
+    <input type="file" name="image">
+
+    <button type="submit">Add</button>
+</form>
+
+{% endblock %}

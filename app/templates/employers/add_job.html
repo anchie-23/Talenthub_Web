@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Job{% endblock %}
+
+{% block content %}
+<h1>Add New Job</h1>
+
+<form method="POST">
+    <label for="title">Job Title *</label><br>
+    <input type="text" id="title" name="title" required><br><br>
+
+    <label for="description">Description *</label><br>
+    <textarea id="description" name="description" required></textarea><br><br>
+
+    <label for="salary">Salary (optional)</label><br>
+    <input type="text" id="salary" name="salary"><br><br>
+
+    <label for="requirements">Requirements (optional)</label><br>
+    <textarea id="requirements" name="requirements"></textarea><br><br>
+
+    <label for="deadline">Deadline (optional)</label><br>
+    <input type="date" id="deadline" name="deadline"><br><br>
+
+    <button type="submit">Post Job</button>
+</form>
+
+<p><a href="{{ url_for('employer_bp.dashboard') }}">Back to Dashboard</a></p>
+{% endblock %}

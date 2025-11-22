@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+<h1>Manage Users</h1>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>{{ user.status }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('admin_bp.update_status', user_id=user.id) }}">
+                <select name="status">
+                    <option value="Active" {% if user.status == 'Active' %}selected{% endif %}>Active</option>
+                    <option value="Suspended" {% if user.status == 'Suspended' %}selected{% endif %}>Suspended</option>
+                    <option value="Banned" {% if user.status == 'Banned' %}selected{% endif %}>Banned</option>
+                </select>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{{ url_for('admin_bp.dashboard') }}">Back to Dashboard</a>
+{% endblock %}

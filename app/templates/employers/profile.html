@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Your Profile{% endblock %}
+
+{% block content %}
+<h1>Your Profile</h1>
+
+<p><strong>Name:</strong> {{ employer.name }}</p>
+<p><strong>Email:</strong> {{ employer.email }}</p>
+<!-- Cover Photo -->
+{% if employer.cover_photo %}
+    <img src="{{ url_for('static', filename=employer.cover_photo) }}" alt="Cover" style="width:100%; max-height:200px; object-fit:cover;">
+{% else %}
+    <img src="{{ url_for('static', filename='uploads/default/default_cover.jpg') }}" alt="Cover" style="width:100%; max-height:200px; object-fit:cover;">
+{% endif %}
+
+<!-- Profile Photo -->
+{% if employer.profile_photo %}
+    <img src="{{ url_for('static', filename=employer.profile_photo) }}" alt="Profile" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
+{% else %}
+    <img src="{{ url_for('static', filename='uploads/default/default_profile.jpg') }}" alt="Profile" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
+{% endif %}
+{% if employer.employer_profile %}
+    <p><strong>Company:</strong> {{ employer.employer_profile.company_name or 'N/A' }}</p>
+    <p><strong>Location:</strong> {{ employer.employer_profile.location or 'N/A' }}</p>
+    <p><strong>Website:</strong>
+        {% if employer.employer_profile.website %}
+            <a href="{{ employer.employer_profile.website }}">{{ employer.employer_profile.website }}</a>
+        {% else %}
+            N/A
+        {% endif %}
+    </p>
+{% else %}
+    <p>You haven't set up your employer profile yet.</p>
+{% endif %}
+
+<div class="profile-actions">
+    <a class="btn btn-primary" href="{{ url_for('employer_bp.edit_profile') }}">Edit Profile</a>
+</div>
+
+
+<p>
+    <a href="{{ url_for('employer_bp.dashboard') }}">← Back to Dashboard</a>
+</p>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<h1>{{ user.name }}'s Profile</h1>
+
+<!-- Cover Photo -->
+{% if user.cover_photo %}
+    <img src="{{ url_for('static', filename=user.cover_photo) }}" alt="Cover" style="width:100%; max-height:200px; object-fit:cover;">
+{% else %}
+    <img src="{{ url_for('static', filename='uploads/default/default_cover.jpg') }}" alt="Cover" style="width:100%; max-height:200px; object-fit:cover;">
+{% endif %}
+
+<!-- Profile Photo -->
+{% if user.profile_photo %}
+    <img src="{{ url_for('static', filename=user.profile_photo) }}" alt="Profile" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
+{% else %}
+    <img src="{{ url_for('static', filename='uploads/default/default_profile.jpg') }}" alt="Profile" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
+{% endif %}
+
+<a href="{{ url_for('talent_bp.dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+
+
+<p><strong>Email:</strong> {{ user.email }}</p>
+<p><strong>Bio:</strong> {{ talent_profile.bio or 'Not added yet.' }}</p>
+<p><strong>Experience:</strong> {{ talent_profile.experience or 'Not added yet.' }}</p>
+<p><strong>Skills:</strong> {{ talent_profile.skills or 'Not added yet.' }}</p>
+
+<!-- Portfolio Preview -->
+<h2>Portfolio</h2>
+{% if talent_profile.portfolio and talent_profile.portfolio.items %}
+<div class="portfolio-snippet">
+    {% for item in talent_profile.portfolio.items[:3] %}  <!-- show first 3 items -->
+    <div class="portfolio-card">
+        {% if item.image_path %}
+        <img src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.title }}">
+        {% endif %}
+        <p>{{ item.title }}</p>
+    </div>
+    {% endfor %}
+</div>
+<a href="{{ url_for('talent_bp.portfolio') }}">View Full Portfolio</a>
+{% else %}
+<p>No portfolio items yet. <a href="{{ url_for('talent_bp.portfolio') }}">Add some!</a></p>
+
+{% endif %}
+
+<p><a href="{{ url_for('talent_bp.edit_profile') }}">Edit Profile</a></p>
+{% endblock %}
+

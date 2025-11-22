@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<h1>Edit Employer Profile</h1>
+
+<form action="" method="POST" enctype="multipart/form-data">
+
+    <label>Company Name:</label><br>
+    <input type="text" name="company_name" value="{{ profile.company_name or '' }}"><br><br>
+
+    <label>Location:</label><br>
+    <input type="text" name="location" value="{{ profile.location or '' }}"><br><br>
+
+    <label>Website:</label><br>
+    <input type="text" name="website" value="{{ profile.website or '' }}"><br><br>
+
+    <label>Profile Photo:</label><br>
+    {% if employer.profile_photo %}
+        <img src="{{ url_for('static', filename=employer.profile_photo) }}" width="80"><br>
+    {% endif %}
+    <input type="file" name="profile_photo"><br><br>
+
+    <label>Cover Photo:</label><br>
+    {% if employer.cover_photo %}
+        <img src="{{ url_for('static', filename=employer.cover_photo) }}" width="120"><br>
+    {% endif %}
+    <input type="file" name="cover_photo"><br><br>
+
+    <button type="submit">Save Changes</button>
+</form>
+
+<p><a href="{{ url_for('employer_bp.profile') }}">Back to Profile</a></p>
+{% endblock %}
